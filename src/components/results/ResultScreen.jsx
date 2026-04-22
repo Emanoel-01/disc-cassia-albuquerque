@@ -9,13 +9,21 @@ export default function ResultScreen({ results, onRestart }) {
   const secondary = results[1];
   const combination = getCombination(dominant.id, secondary.id);
 
-  const handleShare = () => {
+  const handleShare = async () => {
     const text = `Fiz o teste de Perfil Comportamental e sou ${dominant.emoji} ${dominant.name} (${dominant.percent}%)! Descubra o seu perfil também.`;
-    if (navigator.share) {
-      navigator.share({ title: "Meu Perfil Comportamental", text });
-    } else {
-      navigator.clipboard.writeText(text);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Meu Perfil Comportamental", text });
+        return;
+      }
+    } catch {
+      // fall through to clipboard
+    }
+    try {
+      await navigator.clipboard.writeText(text);
       alert("Resultado copiado para a área de transferência!");
+    } catch {
+      alert(text);
     }
   };
 
