@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Brain } from "lucide-react";
+import CassiaFooter from "@/components/CassiaFooter";
 
 const animals = [
   { emoji: "🦅", name: "Águia", color: "from-indigo-400 to-purple-500", delay: 0 },
@@ -80,6 +81,8 @@ export default function IntroScreen({ onStart }) {
         </motion.button>
 
         <p className="text-muted-foreground text-sm mt-4">⏱ Aproximadamente 5 minutos</p>
+
+        <CassiaFooter />
       </motion.div>
     </div>
   );

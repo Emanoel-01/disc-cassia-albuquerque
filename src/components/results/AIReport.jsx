@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Loader2, BrainCircuit, RefreshCw, Volume2, Square } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 
 export default function AIReport({ results }) {
   const [isGenerating, setIsGenerating] = useState(false);
@@ -38,25 +39,13 @@ Escreva um laudo dinâmico, motivador e altamente personalizado em exatamente 3 
 Responda diretamente (sem introduções). Use linguagem próxima, encorajadora e profissional. Formate com <b> para termos importantes.
     `;
 
-    const payload = {
-      contents: [{ parts: [{ text: promptText }] }],
-      systemInstruction: {
-        parts: [{ text: "Você é um especialista em desenvolvimento humano e RH. Mantenha o tom profissional, direto e empático. Responda sempre em português brasileiro." }]
-      },
-      generationConfig: { temperature: 0.3, maxOutputTokens: 1024 }
-    };
+
 
     try {
-      const apiKey = "";
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: promptText,
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      setReport(data.candidates[0].content.parts[0].text);
+      setReport(typeof result === "string" ? result : JSON.stringify(result));
     } catch (err) {
       setError("Não foi possível conectar à IA. Tente novamente.");
     } finally {

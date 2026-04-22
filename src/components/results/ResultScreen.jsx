@@ -3,6 +3,7 @@ import { CheckCircle2, ArrowRight, RefreshCw, TrendingUp, Heart, AlertTriangle, 
 import { getCombination } from "@/lib/profileData";
 import ProfileRadarChart from "./RadarChart";
 import AIReport from "./AIReport";
+import CassiaFooter from "@/components/CassiaFooter";
 
 export default function ResultScreen({ results, onRestart }) {
   const dominant = results[0];
@@ -261,6 +262,15 @@ export default function ResultScreen({ results, onRestart }) {
             <RefreshCw size={16} />
             Refazer o Teste
           </button>
+        </motion.div>
+
+        {/* Cassia Footer */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          <CassiaFooter />
         </motion.div>
 
       </div>
